@@ -1,0 +1,44 @@
+Duration
+Recasting on the same live creature now attempts to refresh its remaining
+time without replacing it. Switching forms clears the old spell age before
+the replacement is created. Choosing a menu item alone does neither.
+Duration uses the native spell level. No constant-duration or mana patch
+is applied. A same-form refresh changes the original recall behavior.
+DLLMods/SummonDuration.log records the last live recast in ticks. If the
+component checks fail, recall keeps the original timer. The log reports
+the branch taken, not a measurement of how long an actor survived.
+
+Eligibility
+The original 130 save bits, names and ordering are preserved. New kills
+exclude base Archer IDs 1109-1111 and rank-zero beetles 1296-1299.
+Previously unlocked forms stay usable. See Audit.txt and CreatureAudit.csv.
+
+Finding a summon
+There are 15 groups at full unlock. Each row is sorted by the highest
+native summon rank you have unlocked in that group. Left moves toward
+higher ranks, right toward lower ranks. Neither direction wraps. Arrows
+in the header show where you can move. Ties use the original creature ID.
+Your equipped variant stays selected when you open the menu. Browsing
+a weaker variant never moves the row or changes what is equipped.
+Random still pools only unlocked pairs with identical creature records.
+
+Names
+SummonNames.tsv lists the verified internal names from the supplied
+normal-mode Development/names.bin, display labels, groups and ranks.
+The menu uses readable versions of those identifiers. They may differ
+from localized dialogue or HUD wording. For example, 1156 is Bandit
+Leader Level 2 and the starting Wasp is listed as Hornet First Summon.
+The table is embedded in the DLL. No collector or TSV installation needed.
+
+How progression works
+The mod adds 28 bytes to the decompressed HEADER before Fable finalizes
+its length, compression and integrity data. The record contains the chosen
+ID, a bit per eligible form, a format tag and a consistency check. No
+companion collection files are written. A save made while the native form
+is unavailable has no collection record. The original spell remains gated
+by the game. An unmodified save starts with Wasp and the current legal
+native summon. Prior kills cannot be reliably reconstructed. 0.5 data
+is left alone because it cannot identify individual save revisions.
+Selection and unlocks after your last save are lost on reload.
+When a save is overwritten the new collection goes with the new progress.
+

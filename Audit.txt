@@ -1,0 +1,59 @@
+Summoner's Grimoire – Expanded Summoning 0.10 | Steam 867695 | Normal difficulty
+
+Scope
+The supplied game.bin is the installed MaxTavernBets1Million build.
+The audit covers that specific database and its Development/names.bin.
+Heroic, other executable builds, unmodified retail data and modded creature
+databases were not independently compared. No campaign encounter data
+was included. Data eligibility cannot prove that an entity ever appears,
+can be killed by a summon, or works in every quest.
+
+Ranking
+The native CSummonableCreatureDef reader at 01E90545 reads its first
+float into offset 28h. The summon kill path at 01ED1FB0 compares the
+victim's value with the current summon's and rejects lower values (JB).
+Equal ranks pass this comparison. The game separately skips the same
+creature ID, checks ownership and checks the summoned actor.
+These values describe replacement priority. They do not measure damage,
+survivability or combat effectiveness. Equal-rank display order is by ID.
+The mod intentionally allows weaker captures and manual selection.
+It still requires eligible summon kills. It does not simulate the vanilla
+replacement chain or limit captures to enemies stronger than your ally.
+
+Audit results
+15,328 definitions scanned by type. Of 517 CREATURE records, 6 have no
+summon component, 376 have rank -100, and 135 have nonnegative rank.
+Every one of the 130 catalog ranks matches the source float after encoding
+the displayed decimal back to float32. Every position matches descending
+rank, then ascending ID. No missing non-base positive-rank record was found.
+
+Eight nonnegative entries have byte 1 set and BASE names. The audit treats
+these as templates. Five are outside the old scan (263, 276, 280-282)
+and three are in the old save mapping (1109-1111). Four remaining records
+are rank-zero stag beetles (1296-1299). Record 7485 references the rank-1
+starter 1285. The vanilla comparison cannot descend from 1 to 0.
+This leaves 122 candidate records plus the starting form, including
+variants. Candidate is a database classification, not a confirmed encounter.
+The 130-bit save mapping stays intact. The new capture rule makes no
+retroactive edits to a player's collection.
+
+Time
+Record 7485 contains 25, 40, 60 and 90 for the four duration levels.
+At 01ED3CC2 the spell increments its elapsed ticks. At 01ED328C-01ED32B7
+a new actor receives the duration times the game tick rate, less elapsed
+ticks. CTCEffectOnDie decrements its own remaining ticks at 01D85A21 and
+retires the actor on expiration. The original recall branch at 01ED39D9
+moves the existing ally without rebuilding this timer. The old mod also
+left age intact when replacing an ally.
+0.10 resets age on a switch and refreshes the validated countdown on
+same-form recall. It does not prevent death or scripted removal.
+Offline simulations at 30 ticks/second exercised all 6,450 possible
+pre-expiry recall ages across the four levels and late replacements.
+Windows gameplay, actual wall-clock durations, mana balance and stability
+during repeated live casts remain unconfirmed.
+
+Reproduction
+From the extracted directory use Python 3 with the three local files.
+python src/audit.py game.bin names.bin "Fable Anniversary.exe"
+This regenerates CreatureAudit.csv. The audit checks the original bytes
+at all 11 patch sites and the executable build before comparing ranks.

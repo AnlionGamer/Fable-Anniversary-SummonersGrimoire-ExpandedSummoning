@@ -1,0 +1,10 @@
+/DLLMods/
+/test
+__pycache__/
+*.log
+*.dll
+*.exe
+*.bin
+*.zip
+!downloads/SummonersGrimoire-*.zip
+/Saves/
