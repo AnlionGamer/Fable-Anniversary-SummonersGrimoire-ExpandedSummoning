@@ -12,12 +12,12 @@ Keep the summons you earn and choose which one answers your next cast. When your
 - **[Fable Anniversary Configurator 1.0](https://www.nexusmods.com/fableanniversary/mods/105)** for its specific `d3d9.dll` mod loader. Install it separately. If you already have a different `d3d9.dll`, check compatibility before replacing it.
 - **The Summon spell** learned in game. You can continue an existing character. A controller is optional.
 
-You do not need the Modded Game launch option, a compiler, or any creature data files from this repository. The optional backup tool uses Windows PowerShell.
+You do not need the Modded Game launch option, a compiler, or any creature data files from this repository.
 
 ## Install or upgrade
 
 1. Close Fable. Extract the download outside the game and save folders.
-2. **Back up your saves.** Run `Backup_Fable_Saves.bat` and look for the verified file count and ZIP path, or copy your entire `Documents\My Games\FableHD\Saves` folder somewhere safe.
+2. **Back up your saves.** Copy your entire `Documents\My Games\FableHD\Saves` folder somewhere safe.
 3. Install Configurator as directed by its author. Its `d3d9.dll` belongs beside `Fable Anniversary.exe` in `Fable Anniversary\Binaries\Win32`.
 4. **Upgrading from Summon Collection?** Remove `SummonCollection.dll` from `DLLMods` first. Never load both versions together. Leave your saves intact. The embedded collection format from 0.6 onward is unchanged.
 5. Copy `SummonersGrimoire.dll` from the ZIP's `DLLMods` folder to `Fable Anniversary\Binaries\Win32\DLLMods\`.
@@ -49,7 +49,7 @@ If F7 does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch mean
 
 To uninstall, close Fable and remove `SummonersGrimoire.dll`. Saving without it may erase collection data. If a save fails to load, move the affected Saves folder aside and restore your clean backup into an empty Saves folder.
 
-**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. The backup tool checks every file by size and SHA-256 before publishing a ZIP. Its PowerShell code was tested on Linux with both ZIP path styles and damaged copies. The Windows batch launcher, new labels, live recast timing and removal with existing saves still need Windows verification.
+**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. The new labels, live recast timing and removal with existing saves still need Windows verification.
 
 ## Source and audit
 
