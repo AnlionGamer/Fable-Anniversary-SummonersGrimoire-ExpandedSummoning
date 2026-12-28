@@ -1,10 +1,10 @@
 # Summoner's Grimoire – Expanded Summoning
 
-**Fable Anniversary · Windows · v0.12**
+**Fable Anniversary · Windows · v0.13**
 
 Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
 
-[Download Summoner's Grimoire 0.12 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.12.zip)
+[Download Summoner's Grimoire 0.13 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.13.zip)
 
 ## Requirements
 
@@ -37,9 +37,9 @@ Groups with the highest unlocked summon rank appear first. Stronger variants sit
 
 ### Reading the names
 
-Version 0.12 matches creature records to the Anniversary guide where the evidence is strong. For example, the second Bandit Leader tier matches **Twinblade Bandit Lieutenant**. The starting summon stays **Wasp**. Some variants share a name. Use the position beside Rank to tell them apart. See the [name research](Names.md) for sources, uncertain cases and the full comparison.
+Version 0.13 corrects the wasp labels based on gameplay. Rank 4 is **Black Wasp** (dark blue in game), and rank 3 is **Red Wasp**. If you equipped one before updating, its name changes but the creature stays the same. The starter remains **Wasp**. Use the position beside Rank to distinguish variants with the same name. See the [name research](Names.md) for sources and uncertainties.
 
-Upgrading from 0.10 or 0.11? Close the game and replace only `DLLMods/SummonersGrimoire.dll`. Your unlocks and selected variant stay the same.
+Upgrading from 0.10 through 0.12? Close the game and replace only `DLLMods/SummonersGrimoire.dll`.
 
 ## Saves and troubleshooting
 
@@ -49,7 +49,7 @@ If F7 does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch mean
 
 To uninstall, close Fable and remove `SummonersGrimoire.dll`. Saving without it may erase collection data. If a save fails to load, move the affected Saves folder aside and restore your clean backup into an empty Saves folder.
 
-**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. The new labels, live recast timing and removal with existing saves still need Windows verification.
+**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. A player confirmed active summon replacement, menu pause and input isolation on 0.12. Recast duration appeared fixed in play. Exact timing, removal with existing saves and the 0.13 build still need Windows verification.
 
 ## Source and audit
 

@@ -137,7 +137,7 @@ void LoaderMod_Init(void){
  put(replacement[2]+1,(U)spawn-(U)(base+offsets[2]+5));
  fresh(&book,WASP);cursor=book.chosen;
  if(!patch(1)){logStatus("Inactive - spell code did not match");return;}
- active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.12. F7 opens the grimoire.");
+ active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.13. F7 opens the grimoire.");
 
 }
 
