@@ -137,7 +137,7 @@ void LoaderMod_Init(void){
  put(replacement[2]+1,(U)spawn-(U)(base+offsets[2]+5));
  fresh(&book,WASP);cursor=book.chosen;
  if(!patch(1)){logStatus("Inactive - spell code did not match");return;}
- active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.10. F7 opens the grimoire.");
+ active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.11. F7 opens the grimoire.");
 
 }
 
@@ -166,7 +166,7 @@ static void input(void){
  if(hit&64)moveCursor(0,1);
  if((hit&8)&&choose(&book,cursor)){
   if(!sameChoice(cursor,override))override=cursor;
-  menu=0;notify("Next cast   /   ",cursor);
+  menu=0;notify("Next summon: ",cursor);
  }
 }
 void LoaderMod_OnFrame(void){

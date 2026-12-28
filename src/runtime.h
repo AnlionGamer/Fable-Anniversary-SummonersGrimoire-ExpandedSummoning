@@ -22,7 +22,7 @@ static void observe(void){
 static void modalState(int on){
  if(on&&!blocked){pausedTicks=samples=advanced=0;modal=1;pushBlock();blocked=1;}
  if(!on&&blocked){modal=0;popBlock();blocked=0;
-  char line[160];char *p=number(add(line,"0.10 | Selected "),book.chosen);
+  char line[160];char *p=number(add(line,"0.11 | Selected "),book.chosen);
   p=number(add(p," | Menu samples "),samples);
   p=number(add(p," | Gameplay updates skipped "),pausedTicks);
   add(p,samples<2?" | Too short":advanced?" | Frame counter advanced":" | Frame counter steady");

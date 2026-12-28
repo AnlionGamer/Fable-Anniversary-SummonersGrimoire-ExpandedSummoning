@@ -1,10 +1,10 @@
 # Summoner's Grimoire – Expanded Summoning
 
-**Fable Anniversary · Windows · v0.10**
+**Fable Anniversary · Windows · v0.11**
 
 Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
 
-[Download Summoner's Grimoire 0.10 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.10.zip)
+[Download Summoner's Grimoire 0.11 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.11.zip)
 
 ## Requirements
 
@@ -35,6 +35,12 @@ You do not need the Modded Game launch option, a compiler, or any creature data 
 
 Groups with the highest unlocked summon rank appear first. Stronger variants sit on the left. Choosing a form takes effect on your next cast. Recasting the same live summon attempts to refresh its timer.
 
+### Reading the names
+
+In 0.11 the menu and notifications use short English names. For example, the starting summon is **Wasp** and **Bandit Leader II** is the level 2 leader. Roman numerals show levels. Letters and “Alt” distinguish variants without implying extra strength. **Rank** is the game's separate summon ranking.
+
+Already running 0.10? Close the game and replace only `DLLMods/SummonersGrimoire.dll`. Your unlocks and selected variant stay the same.
+
 ## Saves and troubleshooting
 
 An older unmodified save starts with the Wasp and its current eligible summon. Earlier kills cannot be recovered reliably. Reloading restores only the progress recorded at the time of that save.
@@ -43,7 +49,7 @@ If F7 does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch mean
 
 To uninstall, close Fable and remove `SummonersGrimoire.dll`. Saving without it may erase collection data. If a save fails to load, move the affected Saves folder aside and restore your clean backup into an empty Saves folder.
 
-**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. The backup tool checks every file by size and SHA-256 before publishing a ZIP. Its PowerShell code was tested on Linux with both ZIP path styles and damaged copies. The Windows batch launcher, renamed build, live recast timing and removal with existing saves still need Windows verification.
+**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. The backup tool checks every file by size and SHA-256 before publishing a ZIP. Its PowerShell code was tested on Linux with both ZIP path styles and damaged copies. The Windows batch launcher, new labels, live recast timing and removal with existing saves still need Windows verification.
 
 ## Source and audit
 

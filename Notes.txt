@@ -9,7 +9,7 @@ component checks fail, recall keeps the original timer. The log reports
 the branch taken, not a measurement of how long an actor survived.
 
 Eligibility
-The original 130 save bits, names and ordering are preserved. New kills
+The original 130 save bits, IDs and ordering are preserved. New kills
 exclude base Archer IDs 1109-1111 and rank-zero beetles 1296-1299.
 Previously unlocked forms stay usable. See Audit.txt and CreatureAudit.csv.
 
@@ -23,12 +23,12 @@ a weaker variant never moves the row or changes what is equipped.
 Random still pools only unlocked pairs with identical creature records.
 
 Names
-SummonNames.tsv lists the verified internal names from the supplied
-normal-mode Development/names.bin, display labels, groups and ranks.
-The menu uses readable versions of those identifiers. They may differ
-from localized dialogue or HUD wording. For example, 1156 is Bandit
-Leader Level 2 and the starting Wasp is listed as Hornet First Summon.
-The table is embedded in the DLL. No collector or TSV installation needed.
+SummonNames.tsv pairs the original game identifiers with short English
+menu labels. These are editorial names, not extracted localization strings.
+The starter is Wasp. Bandit Leader II is the level 2 leader, ID 1156.
+White Balverine is our interpretation of FULLMOON_BALVERINE (1228).
+Variants with an unclear distinction use letters or Alt. The four pairs
+that share a random pool also share labels. No TSV installation is needed.
 
 How progression works
 The mod adds 28 bytes to the decompressed HEADER before Fable finalizes

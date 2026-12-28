@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+python3 makenames.py
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 for lib in kernel32 advapi32 user32; do

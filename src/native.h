@@ -15,7 +15,7 @@ static void attach(U current){
 static void collect(void){
  for(U i=0;i<CAP;i++)if(earned[i]){
   earned[i]=0;
-  if(bound&&grant(&book,i+FIRST))notify("Captured   /   ",i+FIRST);
+  if(bound&&grant(&book,i+FIRST))notify("Unlocked: ",i+FIRST);
  }
 }
 static void restore(const Book *saved,int state){
