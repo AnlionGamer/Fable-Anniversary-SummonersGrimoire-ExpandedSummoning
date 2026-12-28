@@ -1,10 +1,16 @@
-# Summoner's Grimoire – Expanded Summoning
+# Summoner's Grimoire – Expanded Summoning for Fable Anniversary
 
-**Fable Anniversary · Windows · v0.15**
+**Choose which creature answers your Summon spell.** Summoner’s Grimoire is a free, open-source Fable Anniversary mod for Windows. When your summon kills an eligible enemy, that creature joins your collection, even if it’s weaker. You keep your current summon until you choose another.
 
-Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
+**[Download v0.15 for Windows (ZIP)](https://raw.githubusercontent.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/refs/heads/main/downloads/SummonersGrimoire-0.15.zip)** · [Installation](#install-or-upgrade) · [Controls](#controls) · [Report a bug](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/issues)
 
-[Download Summoner’s Grimoire v0.15 for Windows](https://raw.githubusercontent.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/refs/heads/main/downloads/SummonersGrimoire-0.15.zip)
+## How to choose your summon
+
+1. During gameplay, press **F7** or click **both controller sticks** together. The game pauses while you browse.
+2. Pick a group, then move left or right to browse variants. The strongest unlocked groups appear first, with stronger variants on the left.
+3. Press **Enter** or **A** to equip. Cast Summon to switch immediately, even while another summon is active. Recasting the same creature refreshes its timer.
+
+**No new game required.** Each save keeps its own collection. On an existing unmodified save, you start with the Wasp and your current eligible summon. You’ll need to earn previously replaced forms again.
 
 ## What changed in v0.15
 
@@ -47,13 +53,11 @@ To change a shortcut, open Controls, select Keyboard or Controller with Enter or
 - The mod saves confirmed settings to DLLMods/SummonersGrimoire.ini across Heroes. To recover the defaults, close Fable and remove only that INI.
 - Release the shortcut after travel or dialogue and press it again when you regain control. If the book stays closed during ordinary play, check DLLMods/SummonersGrimoire.log immediately after the attempt.
 
-Groups with the highest unlocked summon rank appear first. Stronger variants sit on the left. Choosing a form takes effect on your next cast. Recasting the same live summon attempts to refresh its timer.
-
 See [Creature names](Names.md) for the sources behind the menu labels.
 
 ## Saves and troubleshooting
 
-An older unmodified save starts with the Wasp and its current eligible summon. Earlier kills cannot be recovered reliably. Reloading restores only the progress recorded at the time of that save.
+Reloading restores only the progress recorded at the time of that save.
 
 If your shortcut does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch means the game executable or loader is unsupported. If no log appears, check the loader and folder locations. The reference loader's SHA-256 is `e94c27ca106db1a4d72a70e4c096f6495ff64b2e852c080e9030e992b95c778a`.
 

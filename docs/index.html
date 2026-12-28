@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summoner’s Grimoire – Expanded Summoning | Fable Anniversary Mod</title>
+<meta name="description" content="Choose your summon in Fable Anniversary. Collect creatures without losing your favorite, switch by recasting, and keep a separate collection for each save.">
+<meta name="theme-color" content="#101f24">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101f24;color:#fff2d6;font:17px/1.6 system-ui,sans-serif}
+main,header,footer{width:min(1080px,90%);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:15px}
+header{border-bottom:1px solid #49605e}
+a{color:#ffd693;text-underline-offset:5px}
+a:hover{color:white}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5%;padding:64px 0}
+h1,h2,h3{font:normal 42px/1.1 Georgia,serif;margin:0 0 18px}
+h1{font-size:clamp(54px,7.3vw,92px);line-height:1;letter-spacing:-.04em}
+h1 span{display:block;color:#f5cc88;font-style:italic;font-size:.41em;letter-spacing:0;margin-top:18px}
+p,li,footer{color:#d1dedd}
+small{display:block;text-transform:uppercase;letter-spacing:.15em;color:#9fd6ca;font-weight:650;font-size:12px;margin-bottom:18px}
+.cta{display:inline-block;text-decoration:none;background:#f8cf8b;color:#112127;font-weight:700;padding:13px 22px;border-radius:5px;margin:10px 0}
+.cta:hover{background:#ffdfab;color:#101f24}
+figure{margin:0;background:radial-gradient(closest-side,#28524f,transparent)}
+svg{display:block;width:100%;height:auto}
+section+section,footer{border-top:1px solid #49605e}
+section+section{padding:44px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+li+li{margin-top:12px}ol{padding-left:24px}li::marker{color:#f8cf8b}
+code,kbd{font:90% monospace;color:#fff2d6;overflow-wrap:anywhere}
+kbd{border:1px solid #698583;border-radius:4px;padding:2px 5px;white-space:nowrap}
+b{color:#fff2d6}
+@media(max-width:760px){.hero,.grid{display:block}.hero{padding:38px 0 20px}figure{max-width:265px;margin:10px auto 0}header,footer{gap:10px}h1{font-size:clamp(42px,12vw,68px)}h2{font-size:34px}.grid>div+div{margin-top:35px}}
+</style>
+</head>
+<body>
+<header><b>AnlionGamer</b><nav><a href="#install">Installation</a><a href="#controls">Controls</a><a href="https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Fable Anniversary · Windows mod</small>
+<h1>Summoner’s<br>Grimoire<span>Expanded Summoning</span></h1>
+<p>Keep your favorite summon. Every eligible enemy it kills joins your collection, even if it’s weaker. Choose a creature from the Grimoire and cast Summon to call it to your side.</p>
+<a class="cta" href="https://raw.githubusercontent.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/refs/heads/main/downloads/SummonersGrimoire-0.15.zip">Download v0.15 · ZIP ↓</a>
+<p>Free and open source · Works with existing saves</p></div>
+<figure aria-hidden="true">
+<svg viewBox="0 0 420 420" fill="none" stroke="#eac485" stroke-width="1.6" stroke-linejoin="round">
+<defs>
+<g id="star"><path fill="#ffe2a1" d="M0-12 2-2 9 0 2 2 0 12-2 2-9 0-2-2Z"/></g>
+<g id="leaf">
+<path d="M210 265Q145 219 56 241L44 340Q121 315 210 358Z" fill="#101f24" stroke-width="4"/>
+<path d="M210 254Q156 206 73 225L58 323Q151 304 210 351Z" fill="#21403f"/>
+<path d="M210 254Q159 199 84 213L70 311Q154 294 210 351Z" fill="#162e33"/>
+<path d="M194 267Q153 231 99 234M192 281Q151 247 97 249M190 295Q150 264 94 265M188 309Q145 279 92 281" stroke="#95cbc1"/>
+<path d="M202 250Q170 194 118 179Q173 179 210 238" stroke="#83dccc"/>
+</g></defs>
+<circle cx="210" cy="208" r="182" opacity=".5"/><circle cx="210" cy="208" r="169" stroke-dasharray="1 10" stroke-width="5"/>
+<path d="M210 33 382 208 210 388 38 208Z" opacity=".4"/>
+<use href="#leaf"/><use href="#leaf" transform="translate(420) scale(-1 1)"/>
+<circle cx="210" cy="141" r="66" stroke="#92daca"/><circle cx="210" cy="141" r="57" stroke-dasharray="3 7"/>
+<path d="M210 76 222 127 264 141 222 154 210 209 198 154 156 141 198 127Z" fill="#38685d" stroke-width="2"/>
+<path d="M210 110 220 141 210 172 200 141Z" fill="#ffe0a2"/>
+<use href="#star" x="210" y="26"/><use href="#star" x="99" y="137"/><use href="#star" x="321" y="137"/><use href="#star" x="210" y="387"/>
+</svg></figure>
+</section>
+<section id="install"><small>Getting started</small><h2>Install the mod</h2>
+<p>Use <b>Fable Anniversary on Steam, Windows build 867695</b>, with the standard executable. Launch the game normally. You can keep playing your current Hero.</p>
+<ol>
+<li>Close Fable and back up <code>Documents&#92;My Games&#92;FableHD&#92;Saves</code>.</li>
+<li>Install <a href="https://www.nexusmods.com/fableanniversary/mods/105">Fable Anniversary Configurator 1.0</a>. Its mod loader, <code>d3d9.dll</code>, goes beside <code>Fable Anniversary.exe</code>. Check compatibility if another mod already uses that file.</li>
+<li>Extract the ZIP. Copy <code>SummonersGrimoire.dll</code> into <code>Fable Anniversary&#92;Binaries&#92;Win32&#92;DLLMods</code>. Remove the old <code>SummonCollection.dll</code> if present.</li>
+<li>Load your Hero and learn the <b>Summon</b> spell if you haven’t already.</li>
+</ol></section>
+<section class="grid" id="controls">
+<div><h2>Choose your summon</h2>
+<p>Press <kbd>F7</kbd> or click both sticks together while you control your Hero. The game pauses as you browse. Use the arrows or D-pad to choose a group and move sideways for variants.</p>
+<p>Confirm with <kbd>Enter</kbd> or <kbd>A</kbd>. Cast Summon to replace your active creature or refresh its timer. Use <kbd>Tab</kbd> or <kbd>Y</kbd> inside the book to change shortcuts.</p></div>
+<div><h2>Continue your save</h2>
+<p>Each save has its own collection. On an existing unmodified save, you start with the Wasp and your current eligible summon. Earn previously replaced creatures again by having your summon defeat them.</p>
+<p>Save after changing your selection. <a href="https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning#saves-and-troubleshooting">Save and troubleshooting guide</a></p></div>
+</section></main>
+<footer><span>Summoner’s Grimoire · AnlionGamer</span><a href="https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/issues">Report an issue</a></footer>
+</body></html>
