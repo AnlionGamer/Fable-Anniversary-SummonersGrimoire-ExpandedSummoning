@@ -1,10 +1,10 @@
 # Summoner's Grimoire – Expanded Summoning
 
-**Fable Anniversary · Windows · v0.11**
+**Fable Anniversary · Windows · v0.12**
 
 Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
 
-[Download Summoner's Grimoire 0.11 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.11.zip)
+[Download Summoner's Grimoire 0.12 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.12.zip)
 
 ## Requirements
 
@@ -37,9 +37,9 @@ Groups with the highest unlocked summon rank appear first. Stronger variants sit
 
 ### Reading the names
 
-In 0.11 the menu and notifications use short English names. For example, the starting summon is **Wasp** and **Bandit Leader II** is the level 2 leader. Roman numerals show levels. Letters and “Alt” distinguish variants without implying extra strength. **Rank** is the game's separate summon ranking.
+Version 0.12 matches creature records to the Anniversary guide where the evidence is strong. For example, the second Bandit Leader tier matches **Twinblade Bandit Lieutenant**. The starting summon stays **Wasp**. Some variants share a name. Use the position beside Rank to tell them apart. See the [name research](Names.md) for sources, uncertain cases and the full comparison.
 
-Already running 0.10? Close the game and replace only `DLLMods/SummonersGrimoire.dll`. Your unlocks and selected variant stay the same.
+Upgrading from 0.10 or 0.11? Close the game and replace only `DLLMods/SummonersGrimoire.dll`. Your unlocks and selected variant stay the same.
 
 ## Saves and troubleshooting
 

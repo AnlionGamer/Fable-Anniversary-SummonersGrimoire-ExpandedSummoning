@@ -105,7 +105,7 @@ int main(int argc,char **argv){
  step(0x76,0);assert(menu&&modal&&bound==id);
  buttons=0xffff;gamePad(0,&sample);assert(!sample.buttons&&sample.packet==24);
  for(int k=0;k<10;k++)assert(sample.rest[k]==0);
- assert(!strcmp(copy[3],"Bandit Leader II")&&!strcmp(copy[5],"Wasp"));
+ assert(!strcmp(copy[3],"Twinblade Bandit Lieutenant")&&!strcmp(copy[5],"Wasp"));
  step(0,0);step(0,2);assert(cursor==WASP);step(0,0);
  step(0,4096);assert(modal&&!menu&&override==WASP);step(0,0);assert(!modal);
  buttons=4096;gamePad(0,&sample);assert(!sample.buttons);
@@ -132,6 +132,9 @@ int main(int argc,char **argv){
  step(0,192);step(0,0);assert(menu&&modal);
  step(0,32768);step(0,0);assert(menu&&bound==WASP);
  grant(&book,1156);grant(&book,1155);grant(&book,1149);
+ assert(!strcmp(name(1228),"White Balverine")&&!strcmp(name(1229),"Frost Balverine"));
+ assert(!strcmp(name(1278),"Wraith")&&!strcmp(name(1279),"Wraith"));
+ assert(!sameChoice(1278,1279)&&listed(1278)==listed(1279));
  cursor=1156;List partial;rowsFor(&partial);assert(partial.count==3&&partial.ids[0]==1156);
  moveCursor(0,-1);assert(cursor==1156);
  moveCursor(0,1);assert(cursor==1155);moveCursor(0,1);assert(cursor==1155);
@@ -142,7 +145,7 @@ int main(int argc,char **argv){
  for(U j=0;j<COUNT;j++){
   cursor=order[j];step(0,0);rowsFor(&l);assert(l.ids[l.index]==cursor);
   U set[COUNT],k,n=options(cursor,set,&k);assert(n&&sameChoice(cursor,set[k]));
-  char line[80];selectionInfo(line,cursor);assert(strlen(line)<=28&&strlen(name(cursor))<=28);
+  char line[80];selectionInfo(line,cursor);assert(strlen(line)<=28&&strlen(name(cursor))<=30);
   U old=cursor;
   for(U a=1;a<n;a++)assert(tier(set[a-1])>=tier(set[a]));
   moveCursor(0,1);assert(sameChoice(cursor,set[k+1<n?k+1:k]));

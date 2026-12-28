@@ -23,12 +23,10 @@ a weaker variant never moves the row or changes what is equipped.
 Random still pools only unlocked pairs with identical creature records.
 
 Names
-SummonNames.tsv pairs the original game identifiers with short English
-menu labels. These are editorial names, not extracted localization strings.
-The starter is Wasp. Bandit Leader II is the level 2 leader, ID 1156.
-White Balverine is our interpretation of FULLMOON_BALVERINE (1228).
-Variants with an unclear distinction use letters or Alt. The four pairs
-that share a random pool also share labels. No TSV installation is needed.
+SummonNames.tsv maps the original identifiers to menu names. See Names.md
+and NameEvidence.tsv in the repository for sources and limitations.
+Several variants may share a label. Only the original four identical
+pairs can share a random pool. The DLL contains all required labels.
 
 How progression works
 The mod adds 28 bytes to the decompressed HEADER before Fable finalizes
