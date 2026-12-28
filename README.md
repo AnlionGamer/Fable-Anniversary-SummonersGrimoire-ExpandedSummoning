@@ -1,10 +1,10 @@
 # Summoner's Grimoire – Expanded Summoning
 
-**Fable Anniversary · Windows · v0.13**
+**Fable Anniversary · Windows · v0.14**
 
 Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
 
-[Download Summoner's Grimoire 0.13 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.13.zip)
+[Download Summoner's Grimoire 0.14 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.14.zip)
 
 ## Requirements
 
@@ -37,9 +37,9 @@ Groups with the highest unlocked summon rank appear first. Stronger variants sit
 
 ### Reading the names
 
-Version 0.13 corrects the wasp labels based on gameplay. Rank 4 is **Black Wasp** (dark blue in game), and rank 3 is **Red Wasp**. If you equipped one before updating, its name changes but the creature stays the same. The starter remains **Wasp**. Use the position beside Rank to distinguish variants with the same name. See the [name research](Names.md) for sources and uncertainties.
+Version 0.14 renames Wasp I to **Green Wasp** (rank 2) and distinguishes the second rank-25 Wraith as **Wraith (Chains)**. The starter remains Wasp. Red Wasp is rank 3 and Black Wasp is rank 4. All unlocks, selections and ranks are unchanged. See the [name research](Names.md) for sources and uncertainties.
 
-Upgrading from 0.10 through 0.12? Close the game and replace only `DLLMods/SummonersGrimoire.dll`.
+Upgrading from 0.10 through 0.13? Close the game and replace only `DLLMods/SummonersGrimoire.dll`.
 
 ## Saves and troubleshooting
 
@@ -49,7 +49,7 @@ If F7 does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch mean
 
 To uninstall, close Fable and remove `SummonersGrimoire.dll`. Saving without it may erase collection data. If a save fails to load, move the affected Saves folder aside and restore your clean backup into an empty Saves folder.
 
-**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. A player confirmed active summon replacement, menu pause and input isolation on 0.12. Recast duration appeared fixed in play. Exact timing, removal with existing saves and the 0.13 build still need Windows verification.
+**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. A player confirmed active summon replacement, menu pause and input isolation on 0.12. Recast duration appeared fixed in play. Exact timing, removal with existing saves and the 0.14 build still need Windows verification.
 
 ## Source and audit
 

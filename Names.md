@@ -4,6 +4,15 @@
 
 These are English menu labels for the normal difficulty data described in [the audit](Audit.txt). The available files include internal identifiers and gameplay definitions. They do not include a complete English localization table linking every variant to a HUD string. A guide match is evidence of the name players encounter, not proof that the game displays that exact text.
 
+## Model review in 0.14
+
+We inspected 48 cooked packages from a Windows installation. The evidence table lists possible package stems for each record. These associations are inferred from internal identifiers, common references and the available models. The original asset lookup table was unavailable. An individual outfit, equipped weapon or localized HUD name cannot be guaranteed from a package alone.
+
+- **Green Wasp** (1283) matches HORNET_01. Its main mesh uses Thingy_Skin_01_24_d, which appears green and yellow. The other two wasps use skin 03 and distinct Prince body textures respectively. Their red and dark blue appearances agree with gameplay. The picnic and starter records keep their existing labels.
+- **Wraith (Chains)** (1279) matches NW_ICE_HORDE_02. It adds a 218-triangle section with a chain material and texture. NW_ICE_HORDE_01 (1278) has no such section. This qualifier describes a model difference, not a new enemy class or strength tier.
+- **Other models.** The regular, White and Frost Balverines have distinct body textures. Scorpion colors agree with the records. The basic beetle has a dark body despite a texture name mentioning green. No color is assigned to that record.
+- **Unresolved appearances.** Bandits use interchangeable parts. Neither the Monster Guard nor the three rival heroes have a proven individual model assignment. The two possible rival apprentice packages do not establish alignment. The mesh review used embedded low-resolution textures without live shaders or the shared texture caches.
+
 ## Appearance review in 0.13
 
 The guide's order of colors conflicts with the creatures a player actually summoned. We used the observed color for each menu choice. Black is the guide term for the darker wasp, which looks blue in play. This changes only the displayed labels.
@@ -17,7 +26,7 @@ The guide's order of colors conflicts with the creatures a player actually summo
 | 1298 | 0 | Black Beetle | Stag Beetle | Generic record |
 | 1299 | 0 | Red Beetle | Stag Beetle Queen | Queen record and attack style |
 
-All 130 identifiers, equipment references, attack styles, hit locations, brains and comparison values were rechecked against the local database. The evidence table distinguishes player observations, guide inferences and descriptions drawn from records. The candidate visual reference is the 32-bit value eight bytes after the start of the C8 63 6B 2E marker in the creature record. It groups related models consistently but has not been resolved against the artwork. It cannot establish a texture color. For example, 1283–1285 share value 3888, while 1286 and 1287 use 3889 and 3890. Both latter records share appearance component 9222.
+All 130 identifiers, equipment references, attack styles, hit locations, brains and comparison values were rechecked against the local database. The evidence table distinguishes player observations, guide inferences and descriptions drawn from records. The candidate visual reference is the 32-bit value eight bytes after the start of the C8 63 6B 2E marker in the creature record. It groups related models but does not uniquely identify a complete outfit. It cannot establish a texture color. For example, 1283–1285 share value 3888, while 1286 and 1287 use 3889 and 3890. Both latter records share appearance component 9222.
 
 Black and Brown Scorpion are explicit in their identifiers. White Balverine has three supporting references. Frost Balverine and the Twinblade profiles still rely partly on guide comparisons. The weapon descriptions reflect equipment references and can differ from visible gear. The records do not settle these questions, so those names stay unchanged pending stronger evidence.
 

@@ -132,11 +132,12 @@ int main(int argc,char **argv){
  step(0,192);step(0,0);assert(menu&&modal);
  step(0,32768);step(0,0);assert(menu&&bound==WASP);
  grant(&book,1156);grant(&book,1155);grant(&book,1149);
+ assert(!strcmp(name(1283),"Green Wasp")&&tier(1283)==200);
  assert(!strcmp(name(1286),"Red Wasp") && tier(1286)==300);
  assert(!strcmp(name(1287),"Black Wasp") && tier(1287)==400);
  assert(!strcmp(name(1284),"Picnic Wasp") && !strcmp(name(1285),"Wasp"));
  assert(!strcmp(name(1228),"White Balverine")&&!strcmp(name(1229),"Frost Balverine"));
- assert(!strcmp(name(1278),"Wraith")&&!strcmp(name(1279),"Wraith"));
+ assert(!strcmp(name(1278),"Wraith")&&!strcmp(name(1279),"Wraith (Chains)"));
  assert(!sameChoice(1278,1279)&&listed(1278)==listed(1279));
  cursor=1156;List partial;rowsFor(&partial);assert(partial.count==3&&partial.ids[0]==1156);
  moveCursor(0,-1);assert(cursor==1156);
