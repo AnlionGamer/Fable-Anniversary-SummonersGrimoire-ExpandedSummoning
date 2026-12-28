@@ -110,6 +110,9 @@ void LoaderMod_Init(void){
  if(!x)x=GetModuleHandleW(L"xinput1_4.dll");
  if(x)pad=GetProcAddress(x,"XInputGetState");
  // Same physical keyboard source used by the matching loader's own UI.
+ loaderOpen=GetProcAddress(l,"Loader_IsLoaderUIOpen");
+ loaderBlocked=GetProcAddress(l,"Loader_IsInputBlocked");
+ readBinds();
  physicalKey=(short (W **)(int))((U8*)l+0x767f4);
  loaderKey=GetProcAddress(l,"Loader_KeyDown");
  gameState=(void*)(base+0x2030dec);
@@ -137,43 +140,54 @@ void LoaderMod_Init(void){
  put(replacement[2]+1,(U)spawn-(U)(base+offsets[2]+5));
  fresh(&book,WASP);cursor=book.chosen;
  if(!patch(1)){logStatus("Inactive - spell code did not match");return;}
- active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.14. F7 opens the grimoire.");
+ active=1;logStatus("Active - Summoner's Grimoire - Expanded Summoning 0.15 private candidate.");
 
 }
 
+static U closing;
 static void input(void){
- U pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);
- if(pid!=GetCurrentProcessId()){menu=0;modalState(0);last=~0u;return;}
- Pad p;U btn=0;
- if(pad)for(U i=0;i<4;i++)if(!pad(i,&p)){btn=p.buttons;break;}
- U now=(key(0x76)||((btn&0xc0)==0xc0))|
+ if(!focused()||(modal&&!playable())){cancelMenu();return;}
+ Pad p;U btn=0,index=4;
+ if(pad)for(U i=0;i<4;i++)if(!pad(i,&p)){btn=p.buttons;index=i;break;}
+ primaryPad=index;
+ U mainKey=key(binds.kb&255),down=(mainKey&&modifiers()==(binds.kb&~255u))||chord(btn);
+ if(!mainKey&&!(btn&binds.pad))disarmed=0;
+ U now=down|((key(9)||(btn&32768))<<7)|
  ((key(38)||key(87)|| (btn&1))<<1)|((key(40)||key(83)||(btn&2))<<2)|
  ((key(13)||(btn&4096))<<3)|((key(27)||(btn&8192))<<4)|
  ((key(37)||key(65)||(btn&4))<<5)|((key(39)||key(68)||(btn&8))<<6);
  U hit=now&~last;last=now;
- if(!menu&&blocked){if(!now&&!(btn&0xc0))modalState(0);return;}
- if(hit&1){
-  if(!bound){notify("Load a Hero with Summon first.",0);return;}
-  menu=!menu;cursor=book.chosen;
-  if(menu){until=0;modalState(1);}
+ if(!menu&&blocked){
+  if(!(now&closing)&&(closing!=1||(!mainKey&&!(btn&binds.pad))))modalState(0);
   return;
  }
+ if(menu&&settings==LIST&&!waitUp&&(hit&1)){settings=menu=0;closing=disarmed=1;return;}
+ if(menu&&(settings||waitUp)){controls(hit,now,btn,index);return;}
+ if((hit&1)&&!disarmed){
+  disarmed=1;
+  if(menu){closing=1;menu=0;return;}
+  const char *why=denyReason();
+  if(why){logStatus(why);return;}
+  menu=1;cursor=book.chosen;until=0;modalState(1);return;
+ }
  if(!menu)return;
- if(hit&16){menu=0;return;}
+ if(hit&128){settings=LIST;row=0;hint=NULL;waitUp=1;return;}
+ if(hit&16){closing=16;menu=0;return;}
  if(hit&2)moveCursor(1,-1);
  if(hit&4)moveCursor(1,1);
  if(hit&32)moveCursor(0,-1);
  if(hit&64)moveCursor(0,1);
  if((hit&8)&&choose(&book,cursor)){
   if(!sameChoice(cursor,override))override=cursor;
-  menu=0;notify("Next summon: ",cursor);
+  closing=8;menu=0;notify("Next summon: ",cursor);
  }
 }
 void LoaderMod_OnFrame(void){
- if(!active||loading)return;
+ if(!active)return;
+ if(loading||base[0x3227b28]){cancelMenu();return;}
  U current=*native;
  if(current!=bound){
-  if(menu||blocked){menu=0;modalState(0);}
+  if(menu||blocked)cancelMenu();
   attach(current);
  }
  collect();
@@ -182,5 +196,5 @@ void LoaderMod_OnFrame(void){
 }
 #include "panel.h"
 void LoaderMod_Shutdown(void){
- if(active){active=0;menu=0;modalState(0);patch(0);}
+ if(active){active=0;cancelMenu();patch(0);}
 }

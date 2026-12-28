@@ -1,8 +1,7 @@
 #include "snapshot.h"
-static volatile U loading;
 static const char *event;
 static void clearSession(void){
- override=bound=menu=until=restored=0;
+ cancelMenu();override=bound=menu=until=restored=0;
  for(U i=0;i<CAP;i++)earned[i]=0;
  fresh(&book,WASP);cursor=WASP;
 }
@@ -50,7 +49,7 @@ static void GAME readWorld(U *world,U *archive){
   U *reader=(U*)archive[9];U n=reader[1];
   if(n<=reader[2])state=decode(&saved,(const U8*)reader[6],n);
  }
- loading=1;override=0;
+ loading=1;cancelMenu();override=0;
  loadWorld(world,archive);
  restore(&saved,state);loading=0;
 }

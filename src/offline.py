@@ -15,9 +15,10 @@ code='''
 #include "api.h"
 static WCHAR path[260];
 static U tick=1000,focus=1,buttons,keycode,depth,width=1280,height=720;
-static U8 memory[0x3230000];
+static U8 memory[0x3240000];
 static char status[160];
-short GetAsyncKeyState(int k){return keycode==(U)k?-1:0;}
+#include "control_test.h"
+short GetAsyncKeyState(int k){return (keycode==(U)k||extraKey==(U)k)?-1:0;}
 HANDLE GetForegroundWindow(void){return (HANDLE)(long)focus;}
 U GetWindowThreadProcessId(HANDLE h,U *pid){*pid=focus;return 1;}
 U GetCurrentProcessId(void){return 1;}
@@ -25,6 +26,7 @@ U GetTickCount(void){return tick;}
 int GetClientRect(HANDLE w,int *r){r[2]=width;r[3]=height;return 1;}
 HANDLE CreateFileW(const WCHAR*p,U mode,U a,void*b,U c,U d,HANDLE e){return (HANDLE)1;}
 int WriteFile(HANDLE h,const void*b,U n,U*k,void*p){
+ if(n&&*(char*)b=='['){memcpy(ini,b,n);iniLen=n;}
  if(n>160){*k=n;return 1;}assert(n<160);memcpy(status,b,n);status[n]=0;
  *k=n;return 1;
 }
@@ -46,8 +48,8 @@ static void loadMockHeader(void){
  archive[6]=2;archive[9]=(U)reader;reader[6]=(U)header;reader[1]=len;reader[2]=len+20;
  readWorld(NULL,archive);
 }
-static U poll(U i,Pad*p){p->buttons=buttons;return 0;}
-static short physical(int k){return keycode==(U)k?-1:0;}
+static U poll(U i,Pad*p){if(unplug)return 1;p->buttons=buttons;return 0;}
+static short physical(int k){return (keycode==(U)k||extraKey==(U)k)?-1:0;}
 static short (*hardware)(int)=physical;
 static U rawPad(U i,Pad*p){p->packet=24;p->buttons=buttons;memset(p->rest,42,10);return 0;}
 static const char *raw[40];static char copy[40][106];static U rows;
@@ -63,7 +65,7 @@ static void text(float x,float y,U c,const char *p){
  assert(rows<40&&strlen(p)<106);
  raw[rows]=p;strcpy(copy[rows++],p);
 }
-''' +s[s.index('static void input('):s.index('void LoaderMod_Shutdown')]+'''
+''' +s[s.index('static U closing;'):s.index('void LoaderMod_Shutdown')]+'''
 static __attribute__((used)) U normal(void){return 7;}
 static void step(U k,U b){
  buttons=b;keycode=k;LoaderMod_OnFrame();rows=0;LoaderMod_OnDrawUI();
@@ -99,8 +101,10 @@ int main(int argc,char **argv){
  puts("Four duration levels, active recalls, replacement, owner guard and capture filter passed");
  simOriginal=(unsigned long)normal;
  pushBlock=push;popBlock=pop;gameState=rawPad;pad=poll;rawRect=draw;label=text;
- physicalKey=&hardware;
- step(0,0);Pad sample;buttons=0x1000;gamePad(0,&sample);assert(sample.buttons==4096&&sample.rest[0]==42);
+ physicalKey=&hardware;setupControl();
+ step(0,0);Pad sample;
+#include "actions_test.h"
+ buttons=0x1000;gamePad(0,&sample);assert(sample.buttons==4096&&sample.rest[0]==42);
  buttons=192;gamePad(0,&sample);assert(!sample.buttons);
  step(0x76,0);assert(menu&&modal&&bound==id);
  buttons=0xffff;gamePad(0,&sample);assert(!sample.buttons&&sample.packet==24);
@@ -130,7 +134,7 @@ int main(int argc,char **argv){
  assert(closes&&loads);clearSession();id=WASP;step(0,0);
  assert(override==WASP&&!book.known[1156-FIRST]);
  step(0,192);step(0,0);assert(menu&&modal);
- step(0,32768);step(0,0);assert(menu&&bound==WASP);
+ step(0,32768);step(0,0);assert(menu&&bound==WASP&&settings);step(27,0);step(0,0);
  grant(&book,1156);grant(&book,1155);grant(&book,1149);
  assert(!strcmp(name(1283),"Green Wasp")&&tier(1283)==200);
  assert(!strcmp(name(1286),"Red Wasp") && tier(1286)==300);

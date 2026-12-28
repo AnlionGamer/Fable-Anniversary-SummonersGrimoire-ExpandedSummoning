@@ -41,3 +41,4 @@ K(short,GetAsyncKeyState,(int));
 K(HANDLE,GetForegroundWindow,(void));
 K(U,GetWindowThreadProcessId,(HANDLE,U*));
 K(int,GetClientRect,(HANDLE,int*));
+K(int,ReadProcessMemory,(HANDLE,const void*,void*,U,U*));

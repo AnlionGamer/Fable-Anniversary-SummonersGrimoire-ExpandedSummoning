@@ -1,10 +1,16 @@
 # Summoner's Grimoire – Expanded Summoning
 
-**Fable Anniversary · Windows · v0.14**
+**Fable Anniversary · Windows · v0.15**
 
 Keep the summons you earn and choose which one answers your next cast. When your summon kills an eligible enemy, that form joins your collection without replacing your favorite. Each save remembers its own unlocks and selection.
 
-[Download Summoner's Grimoire 0.14 for Windows](https://github.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/raw/refs/heads/main/downloads/SummonersGrimoire-0.14.zip)
+[Download Summoner’s Grimoire v0.15 for Windows](https://raw.githubusercontent.com/AnlionGamer/Fable-Anniversary-SummonersGrimoire-ExpandedSummoning/refs/heads/main/downloads/SummonersGrimoire-0.15.zip)
+
+## What changed in v0.15
+
+- The Grimoire checks whether you control your Hero before opening. If you hold the shortcut through a loading screen or conversation, release it and press again once control returns.
+- Press **Tab** or **Y** inside the Grimoire to change the keyboard or controller shortcut. Your settings apply across Heroes.
+- Upgrading from v0.14? Close Fable and replace only `DLLMods/SummonersGrimoire.dll`. Your save format stays the same.
 
 ## Requirements
 
@@ -28,39 +34,29 @@ You do not need the Modded Game launch option, a compiler, or any creature data 
 | Action | Keyboard | Xbox controller |
 | --- | --- | --- |
 | Open or close | F7 | Click both sticks together |
+| Controls inside the book | Tab | Y |
 | Choose a group | Up / Down or W / S | D-pad up / down |
 | Browse variants | Left / Right or A / D | D-pad left / right |
 | Equip | Enter | A |
 | Cancel | Esc | B |
 
+To change a shortcut, open Controls, select Keyboard or Controller with Enter or A, press the shortcut and release it. Check the preview and confirm with Enter or A. Esc or B cancels. Restore defaults resets both after confirmation.
+
+- Keyboard accepts F2 through F12, digits or letters except WASD. Optional modifiers are Ctrl, Shift and Alt. Alt+P and Alt+F4 are reserved.
+- Controller accepts L3, R3, LB, RB and X, alone or in pairs on the first connected controller. Choose a pair to reduce conflicts. A single button may already have a game action.
+- The mod saves confirmed settings to DLLMods/SummonersGrimoire.ini across Heroes. To recover the defaults, close Fable and remove only that INI.
+- Release the shortcut after travel or dialogue and press it again when you regain control. If the book stays closed during ordinary play, check DLLMods/SummonersGrimoire.log immediately after the attempt.
+
 Groups with the highest unlocked summon rank appear first. Stronger variants sit on the left. Choosing a form takes effect on your next cast. Recasting the same live summon attempts to refresh its timer.
 
-### Reading the names
-
-Version 0.14 renames Wasp I to **Green Wasp** (rank 2) and distinguishes the second rank-25 Wraith as **Wraith (Chains)**. The starter remains Wasp. Red Wasp is rank 3 and Black Wasp is rank 4. All unlocks, selections and ranks are unchanged. See the [name research](Names.md) for sources and uncertainties.
-
-Upgrading from 0.10 through 0.13? Close the game and replace only `DLLMods/SummonersGrimoire.dll`.
+See [Creature names](Names.md) for the sources behind the menu labels.
 
 ## Saves and troubleshooting
 
 An older unmodified save starts with the Wasp and its current eligible summon. Earlier kills cannot be recovered reliably. Reloading restores only the progress recorded at the time of that save.
 
-If F7 does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch means the game executable or loader is unsupported. If no log appears, check the loader and folder locations. The reference loader's SHA-256 is `e94c27ca106db1a4d72a70e4c096f6495ff64b2e852c080e9030e992b95c778a`.
+If your shortcut does nothing, check `DLLMods\SummonersGrimoire.log`. A build mismatch means the game executable or loader is unsupported. If no log appears, check the loader and folder locations. The reference loader's SHA-256 is `e94c27ca106db1a4d72a70e4c096f6495ff64b2e852c080e9030e992b95c778a`.
 
 To uninstall, close Fable and remove `SummonersGrimoire.dll`. Saving without it may erase collection data. If a save fails to load, move the affected Saves folder aside and restore your clean backup into an empty Saves folder.
 
-**Testing status** — Offline checks covered seven save headers and simulated menu, capture and recast behavior. A player confirmed active summon replacement, menu pause and input isolation on 0.12. Recast duration appeared fixed in play. Exact timing, removal with existing saves and the 0.14 build still need Windows verification.
-
-## Source and audit
-
-See [technical notes](Notes.txt), [ranking and eligibility audit](Audit.txt), [creature records](CreatureAudit.csv) and [summon names](SummonNames.tsv). Eligibility alone does not guarantee a creature appears in a playable encounter.
-
-Build and test from the repository root on Linux x86-64 with GCC, GNU binutils supporting i386pe, and Python 3.
-
-```sh
-sh src/build.sh
-gcc -O2 src/test.c -o test && ./test
-python3 src/offline.py
-```
-
-The build produces `DLLMods/SummonersGrimoire.dll`. The MIT license covers this project. The game and Configurator are distributed separately.
+The startup log identifies the DLL as `0.15 private candidate`. This release uses the same DLL tested on Windows.

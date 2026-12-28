@@ -10,6 +10,30 @@ static U frame;
 static void rect(int x,int y,int width,int height,U color){
  rawRect(x,y,x+width,y+height,color);
 }
+static void controlPanel(int w,int h,Lines *l){
+ int x=(w-536)/2,y=(h-300)/2;
+ Binds b=settings==PREVIEW?pending:binds;
+ describe(l->count,b.kb,0);describe(l->info,b.pad,1);
+ rect(0,0,w,h,0x9506090c);
+ rect(x-2,y-2,540,304,EDGE);rect(x,y,536,300,INK);
+ rect(x+16,y+54+row*44,504,40,0xff304f59);
+ rect(x+20,y+191,496,1,EDGE);
+ label(x+28,y+16,GOLD,"GRIMOIRE    /    CONTROLS");
+ label(x+28,y+64,PALE,"Keyboard");label(x+262,y+64,GOLD,l->count);
+ label(x+28,y+108,PALE,"Controller");label(x+262,y+108,GOLD,l->info);
+ label(x+28,y+152,PALE,"Restore defaults");
+ const char *a=hint?hint:"Choose a shortcut to change.";
+ const char *bline="Enter / A  Choose        Esc / B  Back";
+ if(settings==LISTEN){
+  a=row?"Press one or two buttons, then release.":"Press a letter, number or F2-F12.";
+  bline=row?"L3   R3   LB   RB   X":"Optional modifiers   Ctrl   Shift   Alt";
+ }else if(settings==PREVIEW){
+  a="Check for conflicts with game controls.";
+  bline="Enter / A  Save          Esc / B  Cancel";
+ }
+ label(x+28,y+204,PALE,a);label(x+28,y+235,DIM,bline);
+ if(settings==LISTEN)label(x+28,y+266,GOLD,"Esc / B  Cancel");
+}
 static void panel(int w,int h){
  Lines *l=&frames[frame++&1];
  int x=(w-536)/2;
@@ -21,6 +45,7 @@ static void panel(int w,int h){
   }else until=0;
   return;
  }
+ if(settings){controlPanel(w,h,l);return;}
  List list;rowsFor(&list);
  U *ids=list.ids,count=list.count,index=list.index;
  U rows=count<7?count:7,start=index>3?index-3:0;
@@ -40,9 +65,9 @@ static void panel(int w,int h){
   label(x+32,line,id==cursor?PALE:DIM,name(id));
   if(sameChoice(id,book.chosen))label(x+412,line,GOLD,"Equipped");
  }
- label(x+28,y+height-37,DIM,"Arrows / D-pad");
- label(x+182,y+height-37,PALE,"Enter / A  Equip");
- label(x+380,y+height-37,DIM,"Esc / B  Back");
+ label(x+28,y+height-37,DIM,"Tab / Y  Controls");
+ label(x+212,y+height-37,PALE,"Enter / A  Equip");
+ label(x+390,y+height-37,DIM,"Esc / B  Back");
 }
 void LoaderMod_OnDrawUI(void){
  if(!active||(!menu&&!until))return;

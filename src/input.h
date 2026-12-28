@@ -7,11 +7,15 @@ static int key(int k){
  if(physicalKey&&*physicalKey)return (*physicalKey)(k)<0;
  return (loaderKey&&loaderKey(k))||GetAsyncKeyState(k)<0;
 }
-static U held[4];
+static volatile U loading;
+#include "control.h"
+#include "bindings.h"
+static U held[4],primaryPad=4;
 static U W gamePad(U i,Pad *p){
  U result=gameState(i,p);
- if(result||!p||i>=4)return result;
- int opening=bound&&(p->buttons&0xc0)==0xc0;
+ if(i>=4)return result;
+ if(result||!p){held[i]=0;return result;}
+ int opening=i==primaryPad&&!modal&&!disarmed&&chord(p->buttons)&&playable();
  if(modal||opening){
   held[i]=p->buttons;
   p->buttons=0;
